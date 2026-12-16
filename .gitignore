@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# the supplied source video is large and read-only; derived data is regenerated on demand
+assets/*.mp4
+cache/processed_frames/
+cache/audio/
+cache/test_media/
+cache/run.log
