@@ -2,10 +2,10 @@
 import numpy as np
 import pytest
 
-import config
-import video_processor as vp
-from animation import App, Phase
-from input_handler import Key
+from bad_apple import config
+from bad_apple import video_processor as vp
+from bad_apple.animation import App, Phase
+from bad_apple.input_handler import Key
 
 DT = 1 / 30
 
@@ -204,7 +204,7 @@ def test_end_screen_restores_the_source_code(rig):
     rig.step(Key.ENTER)
     rig.run_until(lambda: rig.app.phase is Phase.DONE)
     rig.step()
-    import codegen
+    from bad_apple import codegen
     chars, _ = rig.screen()
     want, _, _ = codegen.generate(80, 23, config.CODE_SEED)
     mask = want != 32

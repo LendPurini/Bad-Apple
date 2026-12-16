@@ -21,7 +21,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-import config
+from bad_apple import config
 
 
 class MediaError(RuntimeError):
@@ -371,7 +371,6 @@ def build_store(spec: SegmentSpec, cache_dir: Path = config.CACHE_DIR, force: bo
     tmp.write_text(json.dumps(doc))
     tmp.replace(meta_path)
     return FrameStore(spec, bits_path, n, np.asarray(coverage, np.float32), from_cache=False)
-
 
 
 # -------------------------------------------------------------------- contact sheet

@@ -6,7 +6,7 @@ import wave
 
 import pytest
 
-from audio import AudioError, AudioPlayer, extract_segment_audio
+from bad_apple.audio import AudioError, AudioPlayer, extract_segment_audio
 
 pytestmark = pytest.mark.skipif(not shutil.which("ffplay"), reason="ffplay not installed")
 

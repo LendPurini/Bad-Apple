@@ -10,7 +10,7 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "src"))
 
 MEDIA = ROOT / "cache" / "test_media"
 SR = 44100
@@ -62,7 +62,7 @@ def synth_silent_video() -> Path:
 
 def synth_spec(video: Path, **kw):
     """Whole-video spec for the 3 s, 160x80 synthetic clip (cache resolution 128x64)."""
-    import video_processor as vp
+    from bad_apple import video_processor as vp
     base = dict(source=video, start=0.0, end=3.0, threshold=128, fps=30.0, crop=None, width=128,
                 src_w=160, src_h=80)
     base.update(kw)
@@ -71,7 +71,7 @@ def synth_spec(video: Path, **kw):
 
 @pytest.fixture
 def store(synth_video, cache_dir):
-    import video_processor as vp
+    from bad_apple import video_processor as vp
     st = vp.build_store(synth_spec(synth_video), cache_dir)
     st.set_polarity_mode("bright")
     yield st

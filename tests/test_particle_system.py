@@ -1,10 +1,10 @@
 import numpy as np
 import pytest
 
-import codegen
-import particle_system as psys
-from particle_system import ParticleSystem, pair_local
-from utils import build_color_lut, smoothstep
+from bad_apple import codegen
+from bad_apple import particle_system as psys
+from bad_apple.particle_system import ParticleSystem, pair_local
+from bad_apple.utils import build_color_lut, smoothstep
 
 W, H = 60, 20
 

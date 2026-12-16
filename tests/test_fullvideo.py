@@ -6,11 +6,11 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-import config
-import video_processor as vp
-from animation import App, Phase
-from audio import extract_segment_audio
-from input_handler import Key
+from bad_apple import config
+from bad_apple import video_processor as vp
+from bad_apple.animation import App, Phase
+from bad_apple.audio import extract_segment_audio
+from bad_apple.input_handler import Key
 from test_animation import DT, Rig
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -21,7 +21,7 @@ needs_real = pytest.mark.skipif(not REAL.exists(), reason="real video not presen
 # ------------------------------------------------------- no restriction left in the code
 def test_no_old_timestamp_or_duration_restriction_anywhere_in_the_source():
     offenders = []
-    for py in list(ROOT.glob("*.py")):
+    for py in [*ROOT.glob("*.py"), *(ROOT / "src" / "bad_apple").glob("*.py")]:
         text = py.read_text()
         for pat in (r"215\.4", r"217\.1", r"SEGMENT_START", r"SEGMENT_END", r"SEGMENT_MODE", r"INVERT\b"):
             for m in re.finditer(pat, text):

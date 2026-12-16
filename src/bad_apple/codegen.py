@@ -9,7 +9,7 @@ KEYWORDS = {
     "def", "return", "for", "while", "if", "else", "elif", "class", "import", "from", "in",
     "struct", "static", "void", "const", "int", "uint32_t", "float", "unsigned", "yield",
     "lambda", "async", "await", "match", "case", "try", "except", "finally", "with", "as",
-    "fn", "let", "mut", "impl", "pub", "match", "enum", "switch", "break", "continue",
+    "fn", "let", "mut", "impl", "pub", "enum", "switch", "break", "continue",
 }
 NAMES = ["frame", "pixel", "buf", "ptr", "ctx", "mask", "idx", "node", "tmp", "acc", "particle",
          "vec", "ring", "state", "kernel", "queue", "stride", "offset", "chunk", "token", "heap",

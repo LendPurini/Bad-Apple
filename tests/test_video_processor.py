@@ -6,8 +6,8 @@ import cv2
 import numpy as np
 import pytest
 
-import config
-import video_processor as vp
+from bad_apple import config
+from bad_apple import video_processor as vp
 
 
 # ------------------------------------------------------------------ metadata

@@ -2,8 +2,8 @@ from pathlib import Path
 
 import pytest
 
-import config
-import video_processor as vp
+from bad_apple import config
+from bad_apple import video_processor as vp
 
 
 def test_no_playback_restriction_in_config():

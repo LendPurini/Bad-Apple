@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import os
 import select
-import time
 from enum import Enum, auto
 
 

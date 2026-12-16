@@ -7,12 +7,12 @@ from enum import Enum, auto
 
 import numpy as np
 
-import codegen
-import config
-from input_handler import Key
-from particle_system import ParticleSystem
-from video_processor import fit_grid
-from utils import build_color_lut
+from bad_apple import codegen, config
+from bad_apple.input_handler import Key
+from bad_apple.particle_system import ParticleSystem
+from bad_apple.renderer import Renderer
+from bad_apple.utils import build_color_lut
+from bad_apple.video_processor import fit_grid
 
 log = logging.getLogger("badapple")
 
@@ -107,7 +107,6 @@ class App:
     def __init__(self, segment, size_fn, write_fn, poll_fn, audio=None, audio_note: str = "",
                  clock=time.monotonic, fps: float = config.FPS, loop: bool = config.SEGMENT_LOOP,
                  cell_aspect_fn=None):
-        from renderer import Renderer
         self.seg = segment
         self.size_fn, self.poll_fn, self.audio, self.audio_note = size_fn, poll_fn, audio, audio_note
         self.clock, self.fps, self.loop = clock, fps, loop

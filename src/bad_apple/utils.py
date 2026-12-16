@@ -1,12 +1,7 @@
 """Small shared helpers: easing, spatial ordering, 256-colour palette lookup."""
 from __future__ import annotations
 
-import logging
-import shutil
-
 import numpy as np
-
-log = logging.getLogger("badapple")
 
 
 def smoothstep(t):
@@ -26,10 +21,6 @@ def _spread_bits(v: np.ndarray) -> np.ndarray:
 def morton(x: np.ndarray, y: np.ndarray) -> np.ndarray:
     """Z-order code of integer coordinates; nearby cells get nearby codes."""
     return _spread_bits(np.maximum(x, 0)) | (_spread_bits(np.maximum(y, 0)) << 1)
-
-
-def require_binary(name: str) -> str | None:
-    return shutil.which(name)
 
 
 # ---------------------------------------------------------------- 256-colour LUT

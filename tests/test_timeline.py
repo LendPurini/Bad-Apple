@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from animation import Timeline
+from bad_apple.animation import Timeline
 
 
 @pytest.fixture

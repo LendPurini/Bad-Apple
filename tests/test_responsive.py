@@ -2,9 +2,9 @@
 import numpy as np
 import pytest
 
-import config
-from animation import App, Phase
-from input_handler import Key
+from bad_apple import config
+from bad_apple.animation import App, Phase
+from bad_apple.input_handler import Key
 from test_animation import DT, FakeAudio, Rig
 
 SIZES = [(80, 24), (120, 40), (150, 46), (200, 60), (236, 62), (320, 90), (400, 120)]

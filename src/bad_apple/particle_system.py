@@ -16,8 +16,8 @@ from __future__ import annotations
 
 import numpy as np
 
-import config
-from utils import ALPHA_LEVELS, MIX_LEVELS, morton, smoothstep
+from bad_apple import config
+from bad_apple.utils import ALPHA_LEVELS, MIX_LEVELS, morton, smoothstep
 
 BLOCK_W, BLOCK_H = 8, 4
 
@@ -79,15 +79,19 @@ class ParticleSystem:
         n = n_code + reserve
         self.n = n
 
-        f = lambda v=0.0: np.full(n, v, dtype=np.float32)
+        def full(v=0.0):
+            return np.full(n, v, dtype=np.float32)
+
         self.id = np.arange(n)
         # original source-code layout
-        self.ox = f(); self.oy = f()
+        self.ox, self.oy = full(), full()
         self.ox[:n_code], self.oy[:n_code] = xs, ys
         self.ch = np.full(n, ord("#"), dtype=np.uint32)
         self.ch[:n_code] = chars[ys, xs]
-        self.bright = f(0.7); self.bright[:n_code] = bright[ys, xs]
-        self.mix_orig = f(); self.mix_orig[:n_code] = mix[ys, xs]
+        self.bright = full(0.7)
+        self.bright[:n_code] = bright[ys, xs]
+        self.mix_orig = full()
+        self.mix_orig[:n_code] = mix[ys, xs]
         if reserve:
             pick = self.rng.integers(0, max(n_code, 1), reserve)
             self.ox[n_code:] = self.ox[pick]
@@ -96,18 +100,21 @@ class ParticleSystem:
             self.mix_orig[n_code:] = self.mix_orig[pick]
 
         # motion state
-        self.x = self.ox.copy(); self.y = self.oy.copy()
-        self.sx = self.x.copy(); self.sy = self.y.copy()
-        self.tx = self.x.copy(); self.ty = self.y.copy()
-        self.t0 = f(-10.0); self.dur = f(1.0); self.arc = f()
-        self.prog = f(1.0)
+        self.x, self.y = self.ox.copy(), self.oy.copy()
+        self.sx, self.sy = self.x.copy(), self.y.copy()
+        self.tx, self.ty = self.x.copy(), self.y.copy()
+        self.t0, self.dur, self.arc = full(-10.0), full(1.0), full()
+        self.prog = full(1.0)
         # appearance (alpha / colour mix are interpolated with the same easing)
-        self.alpha = f(); self.alpha[:n_code] = self.bright[:n_code]
-        self.a0 = self.alpha.copy(); self.a1 = self.alpha.copy()
-        self.mix = self.mix_orig.copy(); self.m0 = self.mix.copy(); self.m1 = self.mix.copy()
+        self.alpha = full()
+        self.alpha[:n_code] = self.bright[:n_code]
+        self.a0, self.a1 = self.alpha.copy(), self.alpha.copy()
+        self.mix = self.mix_orig.copy()
+        self.m0, self.m1 = self.mix.copy(), self.mix.copy()
         # state
         self.cell = np.full(n, -1, dtype=np.int64)        # target grid cell, -1 = none
-        self.hid = np.zeros(n, dtype=bool); self.hid[n_code:] = True   # hidden reserve pool
+        self.hid = np.zeros(n, dtype=bool)                # hidden reserve pool
+        self.hid[n_code:] = True
 
     # ------------------------------------------------------------------ inspection
     def particle(self, i: int) -> dict:
@@ -143,7 +150,7 @@ class ParticleSystem:
         """Start a move for particles `idx` from wherever they are right now."""
         if len(idx) == 0:
             return
-        self.sx[idx] = self.x[idx]; self.sy[idx] = self.y[idx]
+        self.sx[idx], self.sy[idx] = self.x[idx], self.y[idx]
         self.a0[idx] = 0.0 if spawn else self.alpha[idx]
         self.m0[idx] = self.mix[idx]
         self.tx[idx], self.ty[idx] = tx, ty
@@ -209,14 +216,14 @@ class ParticleSystem:
 
         # tier 1: freed / visible particles, matched locally
         if len(needy) and len(free):
-            cx = needy % cols + offx; cy = needy // cols + offy
+            cx, cy = needy % cols + offx, needy // cols + offy
             ia, ib = pair_local(self.x[free], self.y[free], cx, cy)
             place(free[ia], needy[ib], spawn=False)
             used_free[ia] = True
             needy = np.delete(needy, ib)
         # tier 2: still-unfilled cells draw on the hidden reserve
         if len(needy) and len(pool):
-            cx = needy % cols + offx; cy = needy // cols + offy
+            cx, cy = needy % cols + offx, needy // cols + offy
             ia, ib = pair_local(self.x[pool], self.y[pool], cx, cy)
             place(pool[ia], needy[ib], spawn=True)
         # surplus free particles dissolve in place

@@ -7,12 +7,10 @@ from __future__ import annotations
 
 from pathlib import Path
 
-PROJECT_ROOT = Path(__file__).resolve().parent
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 # ---------------------------------------------------------------- source media
-SOURCE_VIDEO = Path.home() / "Desktop" / "Bad Apple" / "assets" / "bad_apple.mp4"
-if not SOURCE_VIDEO.exists() and (PROJECT_ROOT / "assets" / "bad_apple.mp4").exists():
-    SOURCE_VIDEO = PROJECT_ROOT / "assets" / "bad_apple.mp4"
+SOURCE_VIDEO = PROJECT_ROOT / "assets" / "bad_apple.mp4"
 
 # Optional separate audio file (used only if the MP4 has no audio stream).
 # The same playback range is cut from it.
@@ -61,8 +59,6 @@ CODE_SEED = 7
 # ---------------------------------------------------------------------- colours
 CYAN_RGB = (0, 235, 255)
 WHITE_RGB = (255, 255, 255)
-BACKGROUND = "black"
-CODE_BRIGHTNESS = (0.45, 1.0)
 
 # ------------------------------------------------------------------------ audio
 AUDIO_ENABLED = True

@@ -8,8 +8,8 @@ import time
 
 import pytest
 
-from input_handler import InputHandler, Key, parse_keys
-from terminal_manager import ENTER_SEQ, LEAVE_SEQ
+from bad_apple.input_handler import InputHandler, Key, parse_keys
+from bad_apple.terminal_manager import ENTER_SEQ, LEAVE_SEQ
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -43,6 +43,7 @@ def run_in_pty(code: str, timeout=10):
     pid, fd = pty.fork()
     if pid == 0:
         os.chdir(ROOT)
+        os.environ["PYTHONPATH"] = os.path.join(ROOT, "src")
         os.execv(sys.executable, [sys.executable, "-c", textwrap.dedent(code)])
     out = b""
     end = time.time() + timeout
@@ -62,7 +63,7 @@ def run_in_pty(code: str, timeout=10):
 def test_terminal_state_restored_after_exception():
     out, status = run_in_pty("""
         import termios, sys
-        from terminal_manager import TerminalManager
+        from bad_apple.terminal_manager import TerminalManager
         fd = sys.stdin.fileno()
         before = termios.tcgetattr(fd)
         try:
@@ -83,7 +84,7 @@ def test_terminal_state_restored_after_exception():
 def test_sigterm_restores_the_terminal():
     out, status = run_in_pty("""
         import os, signal, sys
-        from terminal_manager import TerminalManager, TerminationRequested
+        from bad_apple.terminal_manager import TerminalManager, TerminationRequested
         try:
             with TerminalManager():
                 os.kill(os.getpid(), signal.SIGTERM)
@@ -96,15 +97,16 @@ def test_sigterm_restores_the_terminal():
 
 def test_requires_a_tty():
     r = subprocess.run([sys.executable, "-c",
-                        "from terminal_manager import TerminalManager; TerminalManager().enter()"],
-                       cwd=ROOT, capture_output=True, text=True, stdin=subprocess.DEVNULL)
+                        "from bad_apple.terminal_manager import TerminalManager; TerminalManager().enter()"],
+                       cwd=ROOT, capture_output=True, text=True, stdin=subprocess.DEVNULL,
+                       env={**os.environ, "PYTHONPATH": os.path.join(ROOT, "src")})
     assert r.returncode != 0 and "terminal" in r.stderr.lower()
 
 
 def test_cell_aspect_from_reported_pixel_size_and_fallback():
     out, _ = run_in_pty("""
         import fcntl, struct, sys, termios
-        from terminal_manager import TerminalManager
+        from bad_apple.terminal_manager import TerminalManager
         t = TerminalManager()
         fd = sys.stdin.fileno()
         fcntl.ioctl(fd, termios.TIOCSWINSZ, struct.pack("HHHH", 40, 100, 800, 1600))   # 8x40 px cells
